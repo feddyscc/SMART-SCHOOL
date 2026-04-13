@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="18-maktab - zamonaviy texnologiyalar va tajribali ustozlar maskani. O'quvchi portali, elektron kutubxona va AI yordamchi.">
+    <meta name="keywords" content="18-maktab, maktab sayti, elektron kutubxona, onlayn testlar, maktab AI">
+    <meta name="author" content="18-Maktab">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    <title>18-Maktab | Kelajak Bilim Maskani</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="light-theme">
+    <!-- Info Widget (Time, Battery, Weather) -->
+    <div id="info-widget" class="info-widget">
+        <div class="info-item"><i class="fas fa-clock"></i> <span id="current-time">--:--</span></div>
+        <div class="info-item"><i class="fas fa-battery-full"></i> <span id="battery-level">--%</span></div>
+        <div class="info-item"><i class="fas fa-cloud-sun"></i> <span id="weather-info">--°C</span></div>
+    </div>
+
+    <!-- Countdown Preloader -->
+    <div id="preloader">
+        <div class="countdown-container">
+            <svg class="countdown-svg">
+                <circle r="45" cx="50" cy="50"></circle>
+            </svg>
+            <div id="countdown-number">5</div>
+        </div>
+    </div>
+
+    <!-- Fon animatsiyasi -->
+    <div class="bg-animate"></div>
+    
+    <!-- To'lqinlanuvchi Bayroq -->
+    <div class="flag-wrapper">
+        <div class="flag-wave">
+            <div class="crescent-stars"></div>
+        </div>
+    </div>
+
+    <!-- Navigatsiya -->
+    <nav class="glass-nav">
+        <div class="logo">SMART<span>SCHOOL</span></div>
+        <ul class="nav-links" id="nav-menu">
+            <li><a href="#home">Asosiy</a></li>
+            <li><a href="#stats">Statistika</a></li>
+            <li><a href="#teachers">O'qituvchilar</a></li>
+            <li><a href="#it-academy">MARS SPACE</a></li>
+            <li><a href="#news">Yangiliklar</a></li>
+            <li><a href="#ai-section">AI Yordamchi</a></li>
+            <li><a href="volcano-game.html" style="color: #ff4d4d; font-weight: bold;">Vulkan O'yini</a></li>
+            <li><a href="portal.html" class="portal-link">O'quvchi Portali</a></li>
+            <li><a href="#contact">Aloqa</a></li>
+        </ul>
+        <div class="nav-extras">
+            <div class="theme-toggle" id="theme-btn">
+                <i class="fas fa-moon"></i>
+            </div>
+            <div class="hamburger" id="hamburger"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- Hero Bo'limi -->
+    <section id="home" class="hero">
+        <div class="hero-content" data-reveal>
+            <h1>Bilim - Kuchning <span>Manbai</span></h1>
+            <p>18-maktabda biz kelajak yetakchilarini tarbiyalaymiz. Zamonaviy texnologiyalar va tajribali ustozlar maskani.</p>
+            <div class="hero-btns">
+                <button class="btn-primary">Batafsil</button>
+                <button class="btn-secondary">Virtual Tur</button>
+                <button class="btn-portal" onclick="location.href='portal.html'">Portalga Kirish</button>
+            </div>
+        </div>
+        <div class="hero-image" data-reveal="right">
+            <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?auto=format&fit=crop&w=800&q=80" alt="Maktab">
+        </div>
+    </section>
+
+    <!-- Statistika -->
+    <section id="stats" class="stats">
+        <div class="stat-card" data-reveal>
+            <h2 class="counter" data-target="1200">0</h2>
+            <p>O'quvchilar</p>
+        </div>
+        <div class="stat-card" data-reveal>
+            <h2 class="counter" data-target="85">0</h2>
+            <p>O'qituvchilar</p>
+        </div>
+        <div class="stat-card" data-reveal>
+            <h2 class="counter" data-target="30">0</h2>
+            <p>Sinfxonalar</p>
+        </div>
+        <div class="stat-card" data-reveal>
+            <h2 class="counter" data-target="15">0</h2>
+            <p>Yutuqlar</p>
+        </div>
+    </section>
+
+    <!-- Yangiliklar -->
+    <section id="news" class="grid-section">
+        <h2 class="section-title" data-reveal>So'nggi <span>Yangiliklar</span></h2>
+        <div class="grid-container">
+            <div class="news-card" data-reveal>
+                <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1577896851231-70ef14697593?w=500')"></div>
+                <div class="news-content">
+                    <h3>Yil o'qituvchisi tanlovi</h3>
+                    <p>Maktabimiz o'qituvchisi viloyat bosqichida g'olib bo'ldi.</p>
+                    <div class="news-footer">
+                        <span class="date"><i class="far fa-calendar-alt"></i> 12.05.2024</span>
+                        <a href="news-detail.html" class="btn-read-more">Batafsil <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="news-card" data-reveal>
+                <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500')"></div>
+                <div class="news-content">
+                    <h3>Yangi kutubxona ochildi</h3>
+                    <p>Maktabimizda 5000 dan ortiq kitobga ega zamonaviy kutubxona ishga tushdi.</p>
+                    <div class="news-footer">
+                        <span class="date"><i class="far fa-calendar-alt"></i> 10.05.2024</span>
+                        <a href="news-detail.html" class="btn-read-more">Batafsil <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Bo'limi -->
+    <section id="ai-section" class="ai-container">
+        <div class="ai-box" data-reveal>
+            <div class="ai-header">
+                <i class="fas fa-robot"></i>
+                <h3>Maktab AI Yordamchisi</h3>
+            </div>
+            <div class="ai-chat-body" id="chat-body">
+                <div class="message ai-msg">Salom! Men haqiqiy sun'iy intellektman. 18-maktab haqida yoki darslaringiz bo'yicha savol bering!</div>
+            </div>
+            <div class="ai-input">
+                <input type="text" id="user-input" placeholder="Savolingizni yozing...">
+                <div id="ai-loader" class="loader" style="display:none;"></div>
+                <button id="send-btn"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dars Jadvali (Kalendar) -->
+    <section id="schedule" class="grid-section">
+        <h2 class="section-title" data-reveal>Dars <span>Jadvali</span></h2>
+        <div class="calendar-wrapper" data-reveal>
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button id="prev-month" class="cal-btn"><i class="fas fa-chevron-left"></i></button>
+                    <h3 id="month-year"></h3>
+                    <button id="next-month" class="cal-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-days">
+                    <div>Du</div><div>Se</div><div>Ch</div><div>Pa</div><div>Ju</div><div>Sh</div><div>Ya</div>
+                </div>
+                <div id="calendar-body" class="calendar-grid"></div>
+            </div>
+            <div id="day-schedule" class="schedule-details">
+                <h3><i class="fas fa-clock"></i> Kunlik tartib</h3>
+                <ul id="schedule-list">
+                    <li class="empty-state">Kunga bosing...</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galereya Section -->
+    <section id="gallery" class="grid-section">
+        <h2 class="section-title" data-reveal>Maktab <span>Hayoti</span></h2>
+        <div class="grid-container gallery">
+            <div class="card" data-reveal><img src="data:image/jpeg;base64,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" style="width:100%; border-radius:10px;"></div>
+            <div class="card" data-reveal><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400" style="width:100%; border-radius:10px;"></div>
+            <div class="card" data-reveal><img src="https://images.unsplash.com/photo-1529390079861-591de354faf5?w=400" style="width:100%; border-radius:10px;"></div>
+        </div>
+    </section>
+
+    <!-- MARS SPACE IT Academy -->
+    <section id="it-academy" class="grid-section">
+        <h2 class="section-title" data-reveal>Bizning <span>IT Markaz</span></h2>
+        <div class="grid-container">
+            <div class="news-card" data-reveal style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; padding: 20px; gap: 20px;">
+                <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=500'); flex: 1; min-width: 300px; min-height: 250px; border-radius: 15px;"></div>
+                <div class="news-content" style="flex: 2; min-width: 300px;">
+                    <h3>MARS SPACE - Dasturlash Akademiyasi</h3>
+                    <p>Maktabimiz qoshida tashkil etilgan "MARS SPACE" markazida o'quvchilar zamonaviy dasturlash tillari, Frontend va Backend yo'nalishlarini mutaxassislar yordamida chuqur o'rganishlari mumkin. Kelajak kasbini biz bilan boshlang!</p>
+                    <button class="btn-primary" style="margin-top: 15px;" onclick="location.href='mars-space.html'">Akademiyaga kirish</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kurslar/Yutuqlar -->
+    <section class="stats" style="background: var(--card-bg); color: var(--text-color);">
+        <div class="stat-card" data-reveal><i class="fas fa-trophy fa-2x"></i><h3>Olimpiada G'oliblari</h3><p>25 ta oltin medal</p></div>
+        <div class="stat-card" data-reveal><i class="fas fa-rocket fa-2x"></i><h3>MARS SPACE</h3><p>IT va Dasturlash</p></div>
+        <div class="stat-card" data-reveal><i class="fas fa-graduation-cap fa-2x"></i><h3>Oliy o'quv yurtiga</h3><p>95% kirish ko'rsatkichi</p></div>
+    </section>
+
+    <!-- O'qituvchilar -->
+    <section id="teachers" class="grid-section">
+        <h2 class="section-title">Bizning <span>Ustozlar</span></h2>
+        <div class="grid-container">
+            <div class="card" data-reveal>
+                <img src="https://i.pravatar.cc/150?u=1" alt="Teacher">
+                <h3>Anvarov D.</h3>
+                <p>Matematika fani nomzodi</p>
+            </div>
+            <div class="card" data-reveal>
+                <img src="https://i.pravatar.cc/150?u=2" alt="Teacher">
+                <h3>Karimova S.</h3>
+                <p>Ingliz tili fani o'qituvchisi</p>
+            </div>
+            <div class="card" data-reveal>
+                <img src="https://i.pravatar.cc/150?u=3" alt="Teacher">
+                <h3>Sultonov R.</h3>
+                <p>Informatika va IT mutaxassisi</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aloqa -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container" data-reveal>
+            <h2>Biz bilan <span>Bog'laning</span></h2>
+            <form id="contact-form">
+                <input type="text" placeholder="Ismingiz" required>
+                <input type="email" placeholder="Emailingiz" required>
+                <textarea placeholder="Xabaringiz..."></textarea>
+                <button type="submit" class="btn-primary">Yuborish</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">SMART SCHOOL</div>
+            <p><a href="tel:+998947217407" style="color: inherit; text-decoration: none; font-weight: 600; margin: 10px 0; display: block;">+998 94 721 74 07</a></p>
+            <div class="socials">
+                <a href="https://t.me/fardizz" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://instagram.com/feddyscc" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://facebook.com/your_school" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="tel:+998947217407"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+        <p>&copy; 2024 Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <!-- Telegram Bot Floating Button -->
+    <a href="https://t.me/repetitoraiuz_bot" target="_blank" class="tg-floating-btn" title="Telegram Bot bilan bog'lanish">
+        <i class="fab fa-telegram-plane"></i>
+    </a>
+
+    <!-- Welcome Audio -->
+    <audio id="welcome-audio" src="welcome.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

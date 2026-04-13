@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18-Maktab | Elektron Jurnal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .journal-body {
+            background: radial-gradient(circle at top right, #f8fafc, #e2e8f0);
+            min-height: 100vh;
+            padding: 100px 5% 50px;
+        }
+        .dark-theme .journal-body {
+            background: radial-gradient(circle at top right, #0f172a, #020617);
+        }
+        .journal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease;
+        }
+        .journal-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(20px);
+            overflow-x: auto;
+            animation: zoomIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+        th { padding: 15px; text-align: left; opacity: 0.6; font-weight: 600; }
+        tr.student-row {
+            transition: 0.3s;
+            cursor: pointer;
+            background: rgba(255,255,255,0.05);
+        }
+        tr.student-row:hover {
+            transform: scale(1.01) translateX(10px);
+            background: var(--card-bg);
+            box-shadow: -5px 0 0 var(--primary-color);
+        }
+        td { padding: 20px 15px; border-top: 1px solid rgba(0,0,0,0.02); }
+        .grade-circle {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center; justify-content: center;
+            font-weight: bold;
+            margin-right: 5px;
+            transition: 0.3s;
+        }
+        .grade-circle:hover { transform: translateY(-5px) rotate(15deg); }
+        .g-5 { background: #22c55e22; color: #22c55e; border: 1px solid #22c55e44; }
+        .g-4 { background: #3b82f622; color: #3b82f6; border: 1px solid #3b82f644; }
+        .g-3 { background: #eab30822; color: #eab308; border: 1px solid #eab30844; }
+        
+        .attendance-toggle {
+            width: 50px; height: 25px;
+            background: #cbd5e1;
+            border-radius: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .attendance-toggle.present { background: #22c55e; }
+        .attendance-toggle::after {
+            content: '';
+            position: absolute; width: 21px; height: 21px;
+            background: white; border-radius: 50%;
+            top: 2px; left: 2px; transition: 0.3s;
+        }
+        .attendance-toggle.present::after { left: 27px; }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body class="light-theme">
+    <nav class="glass-nav">
+        <div class="logo">18-<span>JURNAL</span></div>
+        <ul class="nav-links">
+            <li><a href="teacher-dashboard.html">Dashboardga qaytish</a></li>
+        </ul>
+        <div class="nav-extras">
+            <div class="theme-toggle" id="theme-btn"><i class="fas fa-moon"></i></div>
+        </div>
+    </nav>
+
+    <div class="journal-body">
+        <div class="journal-header">
+            <div>
+                <h1>Sinf Jurnali: 10-"A"</h1>
+                <p><i class="fas fa-calendar-day"></i> Bugun: 22-Aprel, 2024-yil</p>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <button class="btn-secondary"><i class="fas fa-filter"></i> Filtrlash</button>
+                <button class="btn-primary"><i class="fas fa-file-export"></i> Eksport (.xlsx)</button>
+            </div>
+        </div>
+
+        <div class="journal-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>O'quvchi F.I.SH</th>
+                        <th>15-Apr</th>
+                        <th>18-Apr</th>
+                        <th>Bugun (Baholash)</th>
+                        <th>Davomat</th>
+                        <th>O'rtacha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="student-row">
+                        <td><strong>Aliyev Anvar</strong></td>
+                        <td><span class="grade-circle g-5">5</span></td>
+                        <td><span class="grade-circle g-4">4</span></td>
+                        <td><input type="number" value="5" min="2" max="5" style="width: 50px; padding: 5px; border-radius: 5px; border: 1px solid #ddd;"></td>
+                        <td><div class="attendance-toggle present" onclick="this.classList.toggle('present')"></div></td>
+                        <td><b style="color: #22c55e;">4.6</b></td>
+                    </tr>
+                    <tr class="student-row">
+                        <td><strong>Karimova Zilola</strong></td>
+                        <td><span class="grade-circle g-5">5</span></td>
+                        <td><span class="grade-circle g-5">5</span></td>
+                        <td><input type="number" placeholder="-" min="2" max="5" style="width: 50px; padding: 5px; border-radius: 5px; border: 1px solid #ddd;"></td>
+                        <td><div class="attendance-toggle present" onclick="this.classList.toggle('present')"></div></td>
+                        <td><b style="color: #3b82f6;">5.0</b></td>
+                    </tr>
+                    <tr class="student-row">
+                        <td><strong>Sultonov Sanjar</strong></td>
+                        <td><span class="grade-circle g-3">3</span></td>
+                        <td><span class="grade-circle g-4">4</span></td>
+                        <td><input type="number" placeholder="-" min="2" max="5" style="width: 50px; padding: 5px; border-radius: 5px; border: 1px solid #ddd;"></td>
+                        <td><div class="attendance-toggle" onclick="this.classList.toggle('present')"></div></td>
+                        <td><b style="color: #eab308;">3.5</b></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

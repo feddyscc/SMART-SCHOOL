@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARS MISSION | Dasturlashga Parvoz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --mars-red: #ff4d4d;
+            --space-black: #050505;
+            --neon-glow: 0 0 15px rgba(255, 77, 77, 0.6);
+            --primary-color: var(--mars-red); /* Asosiy rangni Mars qiziliga o'rnatamiz */
+        }
+        body.mars-theme {
+            background: var(--space-black);
+            color: white;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        .mission-hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #1a0a0a 0%, #050505 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .stars-bg {
+            position: absolute;
+            width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+        }
+        .mission-title {
+            font-size: 4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            color: white;
+            text-shadow: var(--neon-glow);
+            margin-bottom: 30px;
+            z-index: 10;
+        }
+        .countdown-display {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--mars-red);
+            text-shadow: var(--neon-glow);
+            margin-bottom: 50px;
+            z-index: 10;
+        }
+        .rocket {
+            position: absolute;
+            bottom: -200px; /* Ekranning pastidan boshlanadi */
+            width: 150px;
+            height: 300px;
+            background-image: url('https://www.svgrepo.com/show/499318/rocket.svg'); /* Raketa SVG rasmi */
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            transition: all 0.5s ease-out;
+            z-index: 5;
+        }
+        .rocket.launched {
+            animation: launchRocket 5s forwards ease-in-out;
+        }
+        @keyframes launchRocket {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            20% { transform: translateY(-100px) rotate(-5deg); }
+            100% { transform: translateY(-150vh) rotate(15deg); opacity: 0; }
+        }
+        
+        /* Ekranni silkitish animatsiyasi */
+        @keyframes shake {
+            0% { transform: translate(2px, 2px); }
+            25% { transform: translate(-2px, -2px); }
+            50% { transform: translate(-2px, 2px); }
+            75% { transform: translate(2px, -2px); }
+            100% { transform: translate(2px, 2px); }
+        }
+        .shaking { animation: shake 0.1s infinite; }
+
+        /* Raketa olovi */
+        .rocket::after {
+            content: '';
+            position: absolute;
+            bottom: -60px; left: 50%;
+            transform: translateX(-50%);
+            width: 40px; height: 120px;
+            background: linear-gradient(to bottom, #ff4d4d, #ffae42, transparent);
+            filter: blur(10px);
+            opacity: 0;
+            transition: 0.3s;
+            z-index: -1;
+        }
+        .rocket.launched::after { opacity: 1; animation: fireFlicker 0.1s infinite; }
+        @keyframes fireFlicker { 0%, 100% { height: 120px; opacity: 0.8; } 50% { height: 150px; opacity: 1; } }
+
+        /* Chaqnash effekti */
+        .flash-effect {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; opacity: 0; pointer-events: none; z-index: 9999;
+        }
+
+        .mission-sections {
+            padding: 80px 10%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        .mission-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.4s;
+            backdrop-filter: blur(10px);
+        }
+        .mission-card:hover {
+            border-color: var(--mars-red);
+            transform: translateY(-10px);
+            box-shadow: var(--neon-glow);
+        }
+        .mission-card i { font-size: 3.5rem; color: var(--mars-red); margin-bottom: 20px; }
+        .mission-card h3 { margin-bottom: 15px; font-size: 1.8rem; }
+        .mission-card p { font-size: 1rem; opacity: 0.8; }
+
+        .enrollment-section {
+            padding: 80px 10%;
+            text-align: center;
+            background: radial-gradient(circle at bottom, #1a0a0a 0%, #050505 100%);
+        }
+        .enrollment-section h2 {
+            font-size: 3rem;
+            color: white;
+            text-shadow: var(--neon-glow);
+            margin-bottom: 40px;
+        }
+        .enrollment-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .enrollment-form input, .enrollment-form textarea {
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            background: rgba(255, 255, 255, 0.02);
+            color: white;
+            outline: none;
+            font-size: 1rem;
+        }
+        .enrollment-form input::placeholder, .enrollment-form textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        .btn-submit-mission {
+            background: var(--mars-red);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+        .btn-submit-mission:hover { transform: scale(1.05); box-shadow: var(--neon-glow); }
+    </style>
+</head>
+<body class="mars-theme">
+    <nav class="glass-nav">
+        <div class="logo">MARS<span>MISSION</span></div>
+        <ul class="nav-links">
+            <li><a href="mars-space.html">MARS SPACEga qaytish</a></li>
+            <li><a href="index.html">Asosiy Sayt</a></li>
+        </ul>
+    </nav>
+
+    <div id="flash" class="flash-effect"></div>
+
+    <section class="mission-hero" id="hero-section">
+        <div class="stars-bg"></div>
+        <h1 class="mission-title" data-reveal>MARS MISSION: Dasturlashga Parvoz</h1>
+        <div class="countdown-display" id="countdown">Parvozga tayyorlanmoqda...</div>
+        <button class="btn-mars" id="launch-btn">Parvozni Boshlash</button>
+        <div class="rocket" id="rocket"></div>
+    </section>
+
+    <section id="mission-objectives" class="mission-sections">
+        <div class="mission-card" data-reveal>
+            <i class="fas fa-rocket"></i>
+            <h3>1-Bosqich: Asoslar</h3>
+            <p>Dasturlashning fundamental tushunchalari, algoritm va ma'lumot tuzilmalari.</p>
+        </div>
+        <div class="mission-card" data-reveal>
+            <i class="fas fa-satellite"></i>
+            <h3>2-Bosqich: Frontend</h3>
+            <p>HTML, CSS, JavaScript va zamonaviy freymvorklar bilan interaktiv interfeyslar.</p>
+        </div>
+        <div class="mission-card" data-reveal>
+            <i class="fas fa-globe-americas"></i>
+            <h3>3-Bosqich: Backend</h3>
+            <p>Server tomoni dasturlash, ma'lumotlar bazalari va API yaratish.</p>
+        </div>
+        <div class="mission-card" data-reveal>
+            <i class="fas fa-user-astronaut"></i>
+            <h3>4-Bosqich: Loyiha</h3>
+            <p>O'z loyihangizni yaratish va uni koinotga joylashtirish.</p>
+        </div>
+    </section>
+
+    <section class="enrollment-section">
+        <h2>Missiyaga qo'shiling!</h2>
+        <form class="enrollment-form">
+            <input type="text" placeholder="Ismingiz" required>
+            <input type="email" placeholder="Emailingiz" required>
+            <input type="tel" placeholder="Telefon raqamingiz" required>
+            <textarea placeholder="Nima uchun bu missiyaga qo'shilmoqchisiz?" rows="5"></textarea>
+            <button type="submit" class="btn-submit-mission">Ariza Yuborish</button>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Countdown va Raketa Parvozi Logikasi
+        const countdownDisplay = document.getElementById('countdown');
+        const launchBtn = document.getElementById('launch-btn');
+        const rocket = document.getElementById('rocket');
+        const heroSection = document.getElementById('hero-section');
+        const flash = document.getElementById('flash');
+
+        let countdownTime = 5; // soniya
+
+        function updateCountdown() {
+            countdownDisplay.textContent = `Parvozga ${countdownTime} soniya qoldi...`;
+            if (countdownTime <= 0) {
+                clearInterval(countdownInterval);
+                countdownDisplay.textContent = "PARVOZ!!!";
+                
+                // Chaqnash effekti
+                flash.style.opacity = '1';
+                setTimeout(() => { flash.style.transition = 'opacity 1.5s'; flash.style.opacity = '0'; }, 50);
+
+                rocket.classList.add('launched');
+                heroSection.classList.remove('shaking');
+                launchBtn.style.display = 'none'; // Parvozdan keyin tugmani yashiramiz
+                
+                // Raketa uchgandan so'ng yangi Flight sahifasiga o'tish
+                setTimeout(() => {
+                    location.href = 'mars-flight.html';
+                }, 2500);
+            }
+            countdownTime--;
+        }
+
+        let countdownInterval;
+
+        launchBtn.addEventListener('click', () => {
+            launchBtn.disabled = true;
+            heroSection.classList.add('shaking');
+            countdownTime = 5; // Taymerni qayta o'rnatish
+            updateCountdown();
+            countdownInterval = setInterval(updateCountdown, 1000);
+        });
+
+        // Raketaning boshlang'ich holati (ekrandan tashqarida)
+        window.addEventListener('DOMContentLoaded', () => {
+            rocket.style.bottom = '-200px'; // Raketa ekrandan tashqarida ekanligiga ishonch hosil qilamiz
+        });
+
+        // Scroll Reveal animatsiyasi (script.js dan foydalaniladi)
+        // Agar script.js da `scrollReveal` funksiyasi mavjud bo'lsa, u avtomatik ishlaydi.
+        // Aks holda, ushbu sahifaga tegishli elementlar uchun uni shu yerda qayta aniqlash mumkin.
+    </script>
+</body>
+</html>

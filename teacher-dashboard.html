@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18-Maktab | O'qituvchi Paneli</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --sidebar-width: 280px; }
+        .teacher-layout { display: flex; min-height: 100vh; background: #f8fafc; }
+        .dark-theme .teacher-layout { background: #0f172a; }
+        
+        .teacher-sidebar {
+            width: var(--sidebar-width);
+            background: var(--card-bg);
+            border-right: 1px solid rgba(0,0,0,0.05);
+            padding: 30px;
+            position: fixed;
+            height: 100vh;
+            transition: 0.3s;
+        }
+        .teacher-main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 40px;
+        }
+        .nav-menu { list-style: none; margin-top: 40px; }
+        .nav-menu li { margin-bottom: 10px; }
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--text-color);
+            border-radius: 12px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+        .nav-menu a.active, .nav-menu a:hover {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .summary-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--card-shadow);
+            animation: slideIn 0.5s ease-out backwards;
+        }
+        .summary-card i {
+            width: 60px; height: 60px;
+            border-radius: 15px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .journal-container {
+            margin-top: 40px;
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+        }
+        .grade-input {
+            width: 45px;
+            height: 45px;
+            text-align: center;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-weight: bold;
+        }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body class="light-theme">
+    <div class="teacher-layout">
+        <aside class="teacher-sidebar">
+            <div class="logo">18-<span>USTOZ</span></div>
+            <ul class="nav-menu">
+                <li><a href="#" class="active"><i class="fas fa-th-large"></i> Dashboard</a></li>
+                <li><a href="journal.html"><i class="fas fa-book"></i> Elektron Jurnal</a></li>
+                <li><a href="students-list.html"><i class="fas fa-users"></i> O'quvchilarim</a></li>
+                <li><a href="reports.html"><i class="fas fa-file-alt"></i> Hisobotlar</a></li>
+                <li><a href="blacklist.html" style="color: #ef4444;"><i class="fas fa-user-slash"></i> Qora Ro'yxat</a></li>
+                <li><a href="portal.html"><i class="fas fa-sign-out-alt"></i> Chiqish</a></li>
+            </ul>
+        </aside>
+
+        <main class="teacher-main">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                <h1>Xush kelibsiz, <span style="color: var(--primary-color);">Anvarov D.</span></h1>
+                <div class="theme-toggle" id="theme-btn-teacher"><i class="fas fa-moon"></i></div>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="summary-card" style="animation-delay: 0.1s;">
+                    <i class="fas fa-user-friends"></i>
+                    <div><h3>32 ta</h3><p>O'quvchilar soni</p></div>
+                </div>
+                <div class="summary-card" style="animation-delay: 0.2s;">
+                    <i class="fas fa-star"></i>
+                    <div><h3>4.2</h3><p>Sinf o'rtacha ko'rsatkichi</p></div>
+                </div>
+                <div class="summary-card" style="animation-delay: 0.3s;">
+                    <i class="fas fa-clock"></i>
+                    <div><h3>4 ta</h3><p>Bugungi darslar</p></div>
+                </div>
+            </div>
+
+            <div class="journal-container" data-reveal>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                    <h2>Bugungi dars: Matematika (10-"A")</h2>
+                    <button class="btn-primary" id="save-journal-btn"><i class="fas fa-save"></i> Saqlash</button>
+                </div>
+                <table id="journal-table" style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="text-align: left; opacity: 0.6;">
+                            <th style="padding: 15px;">F.I.SH</th>
+                            <th>Davomat</th>
+                            <th>Baho</th>
+                            <th>Izoh</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr data-student-id="1">
+                            <td style="padding: 15px;">Aliyev Anvar</td>
+                            <td><input type="checkbox" class="attendance-checkbox" checked style="width: 20px; height: 20px;"></td>
+                            <td><input type="number" class="grade-input" value="5" min="2" max="5" data-grade-for="Aliyev Anvar"></td>
+                            <td><input type="text" class="comment-input" placeholder="Izoh qoldiring..." style="padding: 8px; border-radius: 5px; border: 1px solid #ddd;"></td>
+                        </tr>
+                        <tr data-student-id="2" style="border-top: 1px solid rgba(0,0,0,0.05);">
+                            <td style="padding: 15px;">Karimova Zilola</td>
+                            <td><input type="checkbox" class="attendance-checkbox" checked style="width: 20px; height: 20px;"></td>
+                            <td><input type="number" class="grade-input" value="4" min="2" max="5" data-grade-for="Karimova Zilola"></td>
+                            <td><input type="text" class="comment-input" placeholder="..." style="padding: 8px; border-radius: 5px; border: 1px solid #ddd;"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <!-- Welcome Audio -->
+    <audio id="welcome-audio" src="welcome.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

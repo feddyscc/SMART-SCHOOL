@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18-Maktab | Qora Ro'yxat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blacklist-page {
+            padding: 100px 8% 50px;
+            background: #0f172a;
+            min-height: 100vh;
+            color: white;
+        }
+        .danger-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: pulseDanger 2s infinite;
+        }
+        @keyframes pulseDanger {
+            0% { transform: scale(1); text-shadow: 0 0 10px #ef4444; }
+            50% { transform: scale(1.05); text-shadow: 0 0 30px #ef4444; }
+            100% { transform: scale(1); text-shadow: 0 0 10px #ef4444; }
+        }
+        .blacklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .bad-card {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid #ef4444;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            transition: 0.3s;
+            animation: fadeInUp 0.5s ease-out backwards;
+            backdrop-filter: blur(10px);
+        }
+        .bad-card:hover {
+            background: rgba(239, 68, 68, 0.2);
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.3);
+        }
+        .bad-img {
+            width: 90px; height: 90px;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 3px solid #ef4444;
+            filter: grayscale(1);
+            transition: 0.3s;
+        }
+        .bad-card:hover .bad-img { filter: grayscale(0); transform: scale(1.1); }
+        .status-pill {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #ef4444;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .warning-text { color: #ef4444; font-size: 0.85rem; margin-top: 10px; font-style: italic; }
+    </style>
+</head>
+<body class="dark-theme">
+    <nav class="glass-nav">
+        <div class="logo" style="color: #ef4444;">18-<span>BLACKLIST</span></div>
+        <ul class="nav-links">
+            <li><a href="teacher-dashboard.html">Dashboard</a></li>
+            <li><a href="students-list.html">O'quvchilar</a></li>
+        </ul>
+    </nav>
+
+    <div class="blacklist-page">
+        <div class="danger-header">
+            <h1><i class="fas fa-exclamation-triangle"></i> Intizomsiz O'quvchilar Ro'yxati</h1>
+            <p>Ushbu o'quvchilar alohida nazoratga olingan</p>
+        </div>
+
+        <div class="blacklist-grid">
+            <!-- Sardor Bekhzodvich -->
+            <div class="bad-card" style="border-width: 3px; animation-delay: 0.1s;">
+                <img src="https://i.pravatar.cc/150?u=sardor" class="bad-img" alt="Sardor">
+                <h3 style="color: #ef4444;">Sardor Bekhzodvich</h3>
+                <p>10-"A" sinf</p>
+                <span class="status-pill">Sinf Sardori (Chetlatilgan)</span>
+                <p class="warning-text">Ko'p dars qoldirish va tartibbuzarlik</p>
+            </div>
+
+            <!-- Boshqa 9ta o'quvchi -->
+            <div class="bad-card" style="animation-delay: 0.2s;"><img src="https://i.pravatar.cc/150?u=11" class="bad-img"><h3>Abduvohid Ismoilov</h3><span class="status-pill">Oxirgi ogohlantirish</span></div>
+            <div class="bad-card" style="animation-delay: 0.3s;"><img src="https://i.pravatar.cc/150?u=12" class="bad-img"><h3>Jasur Hamroyev</h3><span class="status-pill">Ota-onasi chaqirilgan</span></div>
+            <div class="bad-card" style="animation-delay: 0.4s;"><img src="https://i.pravatar.cc/150?u=13" class="bad-img"><h3>Bekzod Alimov</h3><span class="status-pill">Nazoratda</span></div>
+            <div class="bad-card" style="animation-delay: 0.5s;"><img src="https://i.pravatar.cc/150?u=14" class="bad-img"><h3>Diyorbek Turdiyev</h3><span class="status-pill">Intizomiy chora</span></div>
+            <div class="bad-card" style="animation-delay: 0.6s;"><img src="https://i.pravatar.cc/150?u=15" class="bad-img"><h3>Shaxzod Karimov</h3><span class="status-pill">Ogohlantirilgan</span></div>
+            <div class="bad-card" style="animation-delay: 0.7s;"><img src="https://i.pravatar.cc/150?u=16" class="bad-img"><h3>Azizbek Ergashev</h3><span class="status-pill">Qattiq nazorat</span></div>
+            <div class="bad-card" style="animation-delay: 0.8s;"><img src="https://i.pravatar.cc/150?u=17" class="bad-img"><h3>Rustam Sobirov</h3><span class="status-pill">Dars qoldiruvchi</span></div>
+            <div class="bad-card" style="animation-delay: 0.9s;"><img src="https://i.pravatar.cc/150?u=18" class="bad-img"><h3>Otabek Yuldashev</h3><span class="status-pill">Taqiq qo'yilgan</span></div>
+            <div class="bad-card" style="animation-delay: 1.0s;"><img src="https://i.pravatar.cc/150?u=19" class="bad-img"><h3>Shohrux Mirzo</h3><span class="status-pill">Suhbat o'tkazilgan</span></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+            <button class="btn-primary" style="background: #ef4444;" onclick="location.href='teacher-dashboard.html'">
+                <i class="fas fa-arrow-left"></i> Orqaga qaytish
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

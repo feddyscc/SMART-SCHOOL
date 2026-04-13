@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARS SPACE | IT Akademiya</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --mars-red: #ff4d4d;
+            --space-black: #050505;
+            --neon-glow: 0 0 15px rgba(255, 77, 77, 0.6);
+        }
+        body.mars-theme {
+            background: var(--space-black);
+            color: white;
+            overflow-x: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+        .mars-hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #1a0a0a 0%, #050505 100%);
+            position: relative;
+        }
+        .stars-bg {
+            position: absolute;
+            width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+        }
+        .mars-logo {
+            font-size: 5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            color: var(--mars-red);
+            text-shadow: var(--neon-glow);
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 50px 10%;
+        }
+        .mars-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 77, 77, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.4s;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .mars-card:hover {
+            border-color: var(--mars-red);
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: var(--neon-glow);
+        }
+        .mars-card i { font-size: 3rem; color: var(--mars-red); margin-bottom: 20px; }
+        .typing-text {
+            font-size: 1.5rem;
+            height: 40px;
+            color: #ccc;
+        }
+        .btn-mars {
+            background: var(--mars-red);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+        .btn-mars:hover { transform: scale(1.1); box-shadow: var(--neon-glow); }
+    </style>
+</head>
+<body class="mars-theme">
+    <!-- Info Widget (Time, Battery, Weather) -->
+    <div id="info-widget" class="info-widget">
+        <div class="info-item"><i class="fas fa-clock"></i> <span id="current-time">--:--</span></div>
+        <div class="info-item"><i class="fas fa-battery-full"></i> <span id="battery-level">--%</span></div>
+        <div class="info-item"><i class="fas fa-cloud-sun"></i> <span id="weather-info">--°C</span></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo">MARS<span>SPACE</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Asosiy Sayt</a></li>
+        </ul>
+    </nav>
+
+    <section class="mars-hero">
+        <div class="stars-bg"></div>
+        <h1 class="mars-logo" data-reveal>MARS SPACE</h1>
+        <p class="typing-text" id="typewriter"></p>
+        <div style="display: flex; gap: 20px;">
+            <button class="btn-mars" onclick="location.href='mars-mission.html'">Missiyani Boshlash</button>
+            <button class="btn-mars" style="background: transparent; border: 2px solid var(--mars-red);" onclick="location.href='mars-students.html'">Ekipaj A'zolari</button>
+        </div>
+    </section>
+
+    <section id="courses" class="course-grid">
+        <div class="mars-card" data-reveal>
+            <i class="fas fa-code"></i>
+            <h3>Frontend</h3>
+            <p>HTML, CSS, JavaScript va React yordamida koinot darajasidagi saytlar yarating.</p>
+            <button class="btn-mars" onclick="location.href='mars-training.html?module=Frontend'">Tanlash</button>
+        </div>
+        <div class="mars-card" data-reveal>
+            <i class="fas fa-server"></i>
+            <h3>Backend</h3>
+            <p>Python va Node.js orqali murakkab tizimlarning yadrosini quring.</p>
+            <button class="btn-mars" onclick="location.href='mars-training.html?module=Backend'">Tanlash</button>
+        </div>
+        <div class="mars-card" data-reveal>
+            <i class="fas fa-gamepad"></i>
+            <h3>Game Dev</h3>
+            <p>Unity va C# yordamida o'z virtual olamingizga asos soling.</p>
+            <button class="btn-mars" onclick="location.href='mars-training.html?module=GameDev'">Tanlash</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Typewriter Effect
+        const text = "Kelajak dasturchilari aynan shu yerda tayyorlanadi...";
+        let i = 0;
+        function type() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, 50);
+            }
+        }
+        window.onload = type;
+    </script>
+</body>
+</html>

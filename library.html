@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18-Maktab | Elektron Kutubxona</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .library-hero {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            padding: 150px 10% 80px;
+            text-align: center;
+            color: white;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+        .search-container {
+            max-width: 800px;
+            margin: -40px auto 40px;
+            padding: 0 20px;
+        }
+        .search-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            padding: 10px;
+            border-radius: 50px;
+            display: flex;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            color: var(--text-color);
+        }
+        .search-btn {
+            background: var(--primary-color);
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .search-btn:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--primary-color); }
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 40px;
+            padding: 40px 10%;
+        }
+        .book-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        .book-card:hover { transform: translateY(-15px); box-shadow: 0 20px 40px rgba(var(--primary-color), 0.3); }
+        .book-cover { height: 300px; background-size: cover; background-position: center; position: relative; }
+        .book-badge { position: absolute; top: 15px; right: 15px; background: var(--primary-color); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; }
+        .book-info { padding: 20px; }
+        .book-info h4 { font-size: 1.2rem; margin-bottom: 5px; }
+        .book-info p { font-size: 0.9rem; opacity: 0.7; margin-bottom: 15px; }
+    </style>
+</head>
+<body class="light-theme">
+    <nav class="glass-nav">
+        <div class="logo">18-<span>KUTUBXONA</span></div>
+        <ul class="nav-links">
+            <li><a href="portal.html">Portalga qaytish</a></li>
+            <li><a href="index.html">Asosiy sayt</a></li>
+        </ul>
+        <div class="nav-extras">
+            <div class="theme-toggle" id="theme-btn"><i class="fas fa-moon"></i></div>
+        </div>
+    </nav>
+
+    <section class="library-hero">
+        <h1 data-reveal>Elektron <span>Kutubxona</span></h1>
+        <p data-reveal>Bilimlar xazinasi endi raqamli formatda</p>
+    </section>
+
+    <div class="search-container">
+        <div class="search-box">
+            <input type="text" placeholder="Kitob nomini yoki muallifni yozing...">
+            <div class="search-btn"><i class="fas fa-search"></i></div>
+        </div>
+    </div>
+
+    <div class="book-grid">
+        <div class="book-card" data-reveal>
+            <div class="book-cover" style="background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400')">
+                <span class="book-badge">Darslik</span>
+            </div>
+            <div class="book-info">
+                <h4>Matematika 10-sinf</h4>
+                <p>O'qituvchi nashriyoti</p>
+                <button class="btn-primary" onclick="window.location.href='reader.html'">O'qish</button>
+            </div>
+        </div>
+        <!-- Boshqa kitoblar uchun bloklarni shu yerga qo'shish mumkin -->
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

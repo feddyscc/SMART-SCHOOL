@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARS TRAINING | Gologramma Xonasi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background: #000; color: #00f2ff; font-family: 'Courier New', monospace; overflow: hidden; }
+        .training-room {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #001a1a 0%, #000 100%);
+            perspective: 1000px;
+        }
+        .hologram-circle {
+            width: 300px; height: 300px;
+            border: 5px solid #00f2ff;
+            border-radius: 50%;
+            position: relative;
+            animation: rotateHolo 10s linear infinite;
+            box-shadow: 0 0 50px #00f2ff, inset 0 0 50px #00f2ff;
+        }
+        @keyframes rotateHolo {
+            from { transform: rotateX(60deg) rotateZ(0deg); }
+            to { transform: rotateX(60deg) rotateZ(360deg); }
+        }
+        .module-title {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-top: 50px;
+            text-shadow: 0 0 20px #00f2ff;
+        }
+        .data-stream {
+            position: absolute;
+            top: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0.2;
+            background: repeating-linear-gradient(0deg, transparent, transparent 2px, #00f2ff 3px);
+        }
+        .btn-init {
+            margin-top: 40px;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid #00f2ff;
+            color: #00f2ff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .btn-init:hover { background: #00f2ff; color: #000; box-shadow: 0 0 30px #00f2ff; }
+        .loading-bar {
+            width: 0%; height: 5px; background: #00f2ff;
+            position: fixed; bottom: 0; left: 0;
+            transition: 2s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Info Widget -->
+    <div id="info-widget" class="info-widget">
+        <div class="info-item"><i class="fas fa-clock"></i> <span id="current-time">--:--</span></div>
+        <div class="info-item"><i class="fas fa-battery-full"></i> <span id="battery-level">--%</span></div>
+        <div class="info-item"><i class="fas fa-cloud-sun"></i> <span id="weather-info">--°C</span></div>
+    </div>
+
+    <div class="data-stream"></div>
+    <div class="training-room">
+        <div class="hologram-circle"></div>
+        <h1 class="module-title" id="mod-name">Yuklanmoqda...</h1>
+        <p id="status-msg">> Tizim tayyorlanmoqda...</p>
+        <button class="btn-init" onclick="startTraining()">Simulyatsiyani boshlash</button>
+        <button class="btn-init" style="border-color: #ff4d4d; color: #ff4d4d;" onclick="location.href='mars-space.html'">Orqaga</button>
+    </div>
+    <div class="loading-bar" id="loader"></div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const moduleName = urlParams.get('module') || 'IT';
+        document.getElementById('mod-name').innerText = moduleName + " Moduli";
+
+        function startTraining() {
+            const loader = document.getElementById('loader');
+            const status = document.getElementById('status-msg');
+            loader.style.width = "100%";
+            status.innerText = "> Neyron aloqa o'rnatilmoqda...";
+            
+            setTimeout(() => {
+                status.innerText = "> Ma'lumotlar yuklanmoqda: 100%";
+                alert(moduleName + " kursi bo'yicha virtual darsxonaga xush kelibsiz! Tez orada darslar boshlanadi.");
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

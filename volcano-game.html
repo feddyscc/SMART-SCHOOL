@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18-Maktab | Vulkanli Bilim O'yini</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body.volcano-theme {
+            background: #1a0505;
+            color: #ffae42;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.5s;
+        }
+        .game-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 50%, rgba(255, 0, 0, 0.2) 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+        .volcano-container {
+            background: rgba(40, 10, 10, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            border: 3px solid #ff4d4d;
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 0 50px rgba(255, 77, 77, 0.5);
+            z-index: 20;
+        }
+        .earthquake {
+            animation: shake-intense 0.15s infinite;
+        }
+        @keyframes shake-intense {
+            0% { transform: translate(2px, 2px) rotate(0deg); }
+            25% { transform: translate(-2px, -2px) rotate(-1deg); }
+            50% { transform: translate(-2px, 2px) rotate(1deg); }
+            75% { transform: translate(2px, -2px) rotate(0deg); }
+            100% { transform: translate(2px, 2px) rotate(0deg); }
+        }
+        .lava-bg {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 0%;
+            background: linear-gradient(to top, #ff4d4d, #ffae42, transparent);
+            transition: 1s;
+            opacity: 0.6;
+        }
+        .question-box h2 { font-size: 2rem; margin-bottom: 20px; color: #fff; }
+        .options-grid { display: grid; gap: 15px; margin-top: 20px; }
+        .volcano-btn {
+            padding: 15px;
+            background: #3a0a0a;
+            border: 2px solid #ff4d4d;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .volcano-btn:hover { background: #ff4d4d; box-shadow: 0 0 20px #ff4d4d; }
+        #timer { font-size: 1.5rem; font-weight: bold; margin-bottom: 10px; }
+    </style>
+</head>
+<body class="volcano-theme">
+    <!-- Info Widget -->
+    <div id="info-widget" class="info-widget">
+        <div class="info-item"><i class="fas fa-clock"></i> <span id="current-time">--:--</span></div>
+        <div class="info-item"><i class="fas fa-battery-full"></i> <span id="battery-level">--%</span></div>
+        <div class="info-item"><i class="fas fa-cloud-sun"></i> <span id="weather-info">--°C</span></div>
+    </div>
+
+    <div class="game-overlay" id="overlay"></div>
+    <div class="lava-bg" id="lava"></div>
+
+    <div class="volcano-container" id="game-box">
+        <div id="timer">Vaqt: 10s</div>
+        <div class="question-box">
+            <h2 id="question">Tayyormisiz?</h2>
+            <div class="options-grid" id="options">
+                <button class="volcano-btn" onclick="startGame()">O'yinni Boshlash</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "9 * 8 necha bo'ladi?", a: ["72", "64", "81", "70"], c: 0 },
+            { q: "O'zbekistonning birinchi poytaxti?", a: ["Toshkent", "Buxoro", "Samarqand", "Xiva"], c: 2 },
+            { q: "Suvning kimyoviy formulasi?", a: ["CO2", "H2O", "O2", "H2"], c: 1 },
+            { q: "Alisher Navoiy qachon tug'ilgan?", a: ["1441", "1431", "1451", "1461"], c: 0 }
+        ];
+
+        let currentQ = 0;
+        let timeLeft = 10;
+        let timer;
+
+        function startGame() {
+            currentQ = 0;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQ >= questions.length) {
+                document.getElementById('game-box').innerHTML = "<h1>G'alaba! Vulqon to'xtatildi!</h1><button class='volcano-btn' onclick='location.href=\"index.html\"'>Asosiy sahifaga</button>";
+                document.body.classList.remove('earthquake');
+                return;
+            }
+
+            const data = questions[currentQ];
+            document.getElementById('question').innerText = data.q;
+            const optionsDiv = document.getElementById('options');
+            optionsDiv.innerHTML = "";
+            
+            data.a.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'volcano-btn';
+                btn.innerText = opt;
+                btn.onclick = () => checkAnswer(i);
+                optionsDiv.appendChild(btn);
+            });
+
+            resetTimer();
+        }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timeLeft = 10;
+            document.body.classList.remove('earthquake');
+            document.getElementById('lava').style.height = "0%";
+            
+            timer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('timer').innerText = `Vaqt: ${timeLeft}s`;
+                
+                if (timeLeft <= 5) {
+                    document.body.classList.add('earthquake');
+                    document.getElementById('lava').style.height = (10 - timeLeft) * 10 + "%";
+                }
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    alert("Vaqt tugadi! Vulqon otildi!");
+                    location.reload();
+                }
+            }, 1000);
+        }
+
+        function checkAnswer(idx) {
+            if (idx === questions[currentQ].c) {
+                currentQ++;
+                loadQuestion();
+            } else {
+                document.body.classList.add('earthquake');
+                setTimeout(() => { alert("Noto'g'ri! Zilzila kuchaymoqda!"); location.reload(); }, 500);
+            }
+        }
+    </script>
+</body>
+</html>

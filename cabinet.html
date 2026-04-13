@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18-Maktab | Shaxsiy Kabinet</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cabinet-container {
+            padding: 120px 10% 50px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+        .profile-sidebar {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            height: fit-content;
+        }
+        .profile-img-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+        }
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            object-fit: cover;
+        }
+        .status-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: #22c55e;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 3px solid var(--card-bg);
+        }
+        .dashboard-main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .stat-box {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+        .stat-box:hover { transform: translateY(-5px); border-color: var(--primary-color); }
+        .stat-box i { font-size: 2.5rem; color: var(--primary-color); }
+        .data-table {
+            grid-column: 1 / -1;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); color: var(--text-color); }
+        .grade-badge { padding: 5px 12px; border-radius: 10px; font-weight: bold; }
+        .grade-5 { background: rgba(34, 197, 94, 0.2); color: #22c55e; }
+        .grade-4 { background: rgba(59, 130, 246, 0.2); color: #3b82f6; }
+        
+        /* Yangi bo'limlar uchun qo'shimcha stillar */
+        .cabinet-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            grid-column: 1 / -1;
+        }
+        .info-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .info-card h3 { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; color: var(--primary-color); }
+        
+        .task-list, .notif-list { list-style: none; }
+        .task-item, .notif-item {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+        .task-item input { accent-color: var(--primary-color); width: 18px; height: 18px; }
+        .notif-item { flex-direction: column; align-items: flex-start; gap: 5px; }
+        .notif-item small { opacity: 0.6; }
+        
+        .progress-circle-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        .prog-item { text-align: center; }
+        .prog-bar {
+            width: 60px; height: 60px; border-radius: 50%;
+            border: 5px solid var(--primary-color);
+            display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 5px;
+        }
+
+        /* Virtual Yutuqlar Devori Styles */
+        .achievements-wall {
+            grid-column: 1 / -1;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-top: 10px;
+        }
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        .achievement-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px 15px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.4s ease;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .achievement-item:hover {
+            transform: translateY(-10px) rotate(3deg);
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        .achievement-item i { font-size: 3rem; margin-bottom: 15px; color: #ffd700; display: block; }
+        .achievement-item:hover i { color: white; transform: scale(1.2); transition: 0.3s; }
+        .achievement-item span { font-size: 0.85rem; font-weight: 600; line-height: 1.2; display: block; }
+
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: var(--card-bg);
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            color: var(--text-color);
+        }
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+        .form-group input {
+            width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.5); color: var(--text-color); outline: none;
+        }
+        .dark-theme .form-group input { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.1); }
+
+        @media (max-width: 992px) {
+            .cabinet-container { grid-template-columns: 1fr; padding-top: 100px; }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <nav class="glass-nav">
+        <div class="logo">18-<span>KABINET</span></div>
+        <ul class="nav-links">
+            <li><a href="portal.html">Portalga qaytish</a></li>
+            <li><a href="index.html">Asosiy sayt</a></li>
+        </ul>
+        <div class="nav-extras">
+            <div class="theme-toggle" id="theme-btn"><i class="fas fa-moon"></i></div>
+        </div>
+    </nav>
+
+    <div class="cabinet-container">
+        
+        <aside class="profile-sidebar" data-reveal>
+            <div class="profile-img-container">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/042/636/374/small/refined-visage-insignia-logo-for-sophisticated-male-face-icon-serene-silhouette-badge-calm-male-face-design-with-subtle-lines-vector.jpg" alt="O'quvchi">
+                <div class="status-badge"></div>
+            </div>
+            <h2>Turumov Fardiz</h2>
+            <p>11-"V" sinf o'quvchisi</p>
+            <hr style="margin: 20px 0; opacity: 0.1;">
+            <div style="text-align: left; font-size: 0.9rem;">
+                <p><i class="fas fa-id-card"></i> ID: 202418001</p>
+                <p><i class="fas fa-envelope"></i> fardizz@school18.uz</p>
+                <p><i class="fas fa-phone"></i> <a href="tel:+998947217407" style="color: inherit; text-decoration: none;">+998-947217407</a></p>
+            </div>
+            <button class="btn-primary" id="edit-profile-btn" style="width: 100%; margin-top: 20px;">Tahrirlash</button>
+        </aside>
+
+        
+        <main class="dashboard-main">
+            <div class="stat-box" data-reveal>
+                <i class="fas fa-star"></i>
+                <div><h3>4.8</h3><p>O'rtacha baho</p></div>
+            </div>
+            <div class="stat-box" data-reveal>
+                <i class="fas fa-user-check"></i>
+                <div><h3>98%</h3><p>Davomat</p></div>
+            </div>
+            <div class="stat-box" data-reveal>
+                <i class="fas fa-medal"></i>
+                <div><h3>12</h3><p>Yutuqlar</p></div>
+            </div>
+
+            <div class="data-table" data-reveal>
+                <h3><i class="fas fa-list-ol"></i> Choraklik baholar</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fan nomi</th>
+                            <th>1-chorak</th>
+                            <th>2-chorak</th>
+                            <th>Joriy baho</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Matematika</td><td>5</td><td>5</td><td><span class="grade-badge grade-5">5</span></td></tr>
+                        <tr><td>Fizika</td><td>4</td><td>5</td><td><span class="grade-badge grade-5">5</span></td></tr>
+                        <tr><td>Ingliz tili</td><td>5</td><td>4</td><td><span class="grade-badge grade-4">4</span></td></tr>
+                        <tr><td>Informatika</td><td>5</td><td>5</td><td><span class="grade-badge grade-5">5</span></td></tr>
+                        <tr><td>Ona tili</td><td>4</td><td>4</td><td><span class="grade-badge grade-4">4</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            
+            <div class="cabinet-info-grid">
+                <div class="info-card" data-reveal>
+                    <h3><i class="fas fa-bell"></i> Bildirishnomalar</h3>
+                    <div class="notif-list">
+                        <div class="notif-item">
+                            <strong>Ertaga ochiq dars!</strong>
+                            <small>Matematika xonasida soat 09:00 da.</small>
+                        </div>
+                        <div class="notif-item">
+                            <strong>Kutubxona xabari</strong>
+                            <small>"O'tkan kunlar" kitobini qaytarish muddati keldi.</small>
+                        </div>
+                        <div class="notif-item">
+                            <strong>Yangi tanlov</strong>
+                            <small>"Zakovat" intellektual o'yini uchun ro'yxatdan o'ting.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card" data-reveal>
+                    <h3><i class="fas fa-tasks"></i> Uyga vazifalar</h3>
+                    <div class="task-list">
+                        <div class="task-item"><input type="checkbox" checked> <span>Algebra: 125-128 misollar</span></div>
+                        <div class="task-item"><input type="checkbox"> <span>Ingliz tili: Essay yozish</span></div>
+                        <div class="task-item"><input type="checkbox"> <span>Informatika: HTML loyiha tugatish</span></div>
+                        <div class="task-item"><input type="checkbox"> <span>Tarix: 5-bobni o'qish</span></div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="info-card" style="grid-column: 1 / -1;" data-reveal>
+                <h3><i class="fas fa-chart-line"></i> O'zlashtirish ko'rsatkichlari</h3>
+                <div class="progress-circle-container">
+                    <div class="prog-item"><div class="prog-bar">95%</div><span>Aniq fanlar</span></div>
+                    <div class="prog-item"><div class="prog-bar" style="border-color: var(--accent-color);">88%</div><span>Gumanitar</span></div>
+                    <div class="prog-item"><div class="prog-bar" style="border-color: #ffde59;">92%</div><span>Tillar</span></div>
+                    <div class="prog-item"><div class="prog-bar">100%</div><span>IT</span></div>
+                </div>
+            </div>
+
+    
+            <div class="achievements-wall" data-reveal>
+                <h3><i class="fas fa-trophy"></i> Virtual yutuqlar devori</h3>
+                <div class="achievements-grid">
+                    <div class="achievement-item">
+                        <i class="fas fa-medal"></i>
+                        <span>Matematika olimpiadasi (1-o'rin)</span>
+                    </div>
+                    <div class="achievement-item">
+                        <i class="fas fa-award"></i>
+                        <span>Eng faol o'quvchi (Mart oyi)</span>
+                    </div>
+                    <div class="achievement-item">
+                        <i class="fas fa-certificate"></i>
+                        <span>IT-Start sertifikati</span>
+                    </div>
+                    <div class="achievement-item">
+                        <i class="fas fa-microchip"></i>
+                        <span>Robototexnika tanlovi g'olibi</span>
+                    </div>
+                    <div class="achievement-item">
+                        <i class="fas fa-star"></i>
+                        <span>Intizom namunasi</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Profilni tahrirlash</h3>
+            <form id="edit-profile-form">
+                <div class="form-group">
+                    <label>Ism-familiya:</label>
+                    <input type="text" id="edit-name" value="Aliyev Anvar">
+                </div>
+                <div class="form-group">
+                    <label>Sinf:</label>
+                    <input type="text" id="edit-class" value="10-&quot;A&quot; sinf o'quvchisi">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%;">Saqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

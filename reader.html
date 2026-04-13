@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18-Maktab | Kitob Mutolaasi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .reader-container {
+            padding: 120px 10% 50px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .book-view {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+        .reader-controls {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+            background: var(--card-bg);
+            padding: 15px 30px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .reader-header {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .reader-header h2 { color: var(--primary-color); font-size: 2rem; }
+    </style>
+</head>
+<body class="light-theme">
+    <nav class="glass-nav">
+        <div class="logo">18-<span>MUTOLAA</span></div>
+        <ul class="nav-links">
+            <li><a href="library.html">Kutubxonaga qaytish</a></li>
+        </ul>
+        <div class="nav-extras">
+            <div class="theme-toggle" id="theme-btn"><i class="fas fa-moon"></i></div>
+        </div>
+    </nav>
+
+    <div class="reader-container">
+        <div class="book-view" data-reveal>
+            <div class="reader-header">
+                <h2>Matematika 10-sinf</h2>
+                <p>1-bob. Funksiyalar va grafiklar</p>
+            </div>
+            <div class="book-content">
+                <p><strong>1.1. Funksiya tushunchasi.</strong></p>
+                <p>Agar x o'zgaruvchining har bir qiymatiga y o'zgaruvchining yagona qiymati mos kelsa, y o'zgaruvchi x o'zgaruvchining funksiyasi deyiladi. Bu moslik y=f(x) ko'rinishida yoziladi.</p>
+                <p>Funksiyaning aniqlanish sohasi - x qabul qilishi mumkin bo'lgan barcha qiymatlar to'plamidir. Qiymatlar sohasi esa y qabul qiladigan qiymatlar to'plami hisoblanadi.</p>
+                <br>
+                <p><strong>Misol:</strong> y = x² funksiyasi berilgan bo'lsin. Bu yerda x ixtiyoriy haqiqiy son bo'lishi mumkin, lekin y har doim nomanfiy (y ≥ 0) bo'ladi.</p>
+                <hr style="margin: 30px 0; opacity: 0.1;">
+                <p style="text-align: center; opacity: 0.5;">- Sahifa 1 -</p>
+            </div>
+        </div>
+        
+        <div class="reader-controls">
+            <button class="btn-secondary"><i class="fas fa-chevron-left"></i></button>
+            <span style="display: flex; align-items: center; font-weight: bold;">1 / 250</span>
+            <button class="btn-primary"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>18-Maktab | O'quvchi Portali</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .portal-hero {
+            background: linear-gradient(45deg, #0f172a 0%, #1e293b 100%);
+            padding: 120px 10% 60px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .portal-hero::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        .role-selection {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 60px 10%;
+            flex-wrap: wrap;
+        }
+        .role-card {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 350px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .role-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 50px rgba(59, 130, 246, 0.2);
+        }
+        .role-card i { font-size: 4rem; margin-bottom: 25px; color: var(--primary-color); }
+        .role-card h2 { margin-bottom: 15px; font-size: 1.8rem; }
+        .role-card p { opacity: 0.7; margin-bottom: 30px; }
+    </style>
+</head>
+<body class="light-theme">
+    <nav class="glass-nav">
+        <div class="logo">18-<span>PORTAL</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Asosiy saytga qaytish</a></li>
+        </ul>
+        <div class="nav-extras">
+            <div class="theme-toggle" id="theme-btn"><i class="fas fa-moon"></i></div>
+        </div>
+    </nav>
+
+    <section class="portal-hero">
+        <h1 style="position: relative; z-index: 1;">Tizimga kirish</h1>
+        <p style="position: relative; z-index: 1;">O'z faoliyat turini tanlang</p>
+    </section>
+
+    <div class="role-selection">
+        <div class="role-card" onclick="window.location.href='cabinet.html'">
+            <i class="fas fa-user-graduate"></i>
+            <h2>O'quvchi</h2>
+            <p>Dars jadvali, baholar va topshiriqlarni kuzatib boring.</p>
+            <button class="btn-primary" style="width: 100%;">Kirish</button>
+        </div>
+        <div class="role-card" onclick="window.location.href='teacher-dashboard.html'">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <h2>O'qituvchi</h2>
+            <p>Elektron jurnal, o'quvchilarni baholash va hisobotlar.</p>
+            <button class="btn-secondary" style="width: 100%;">Boshqaruv paneli</button>
+        </div>
+        <div class="role-card" onclick="window.location.href='director-dashboard.html'">
+            <i class="fas fa-user-tie"></i>
+            <h2>Direktor</h2>
+            <p>Maktab strategiyasi, moliya va umumiy natijalarni nazorat qilish.</p>
+            <button class="btn-primary" style="width: 100%; background: #0f172a;">Boshqaruvga kirish</button>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 50px;">
+        <button class="btn-secondary" onclick="location.href='index.html'">
+            <i class="fas fa-arrow-left"></i> Asosiy Sahifaga Qaytish
+        </button>
+    </footer>
+
+    <!-- Welcome Audio -->
+    <audio id="welcome-audio" src="welcome.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

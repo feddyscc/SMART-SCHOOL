@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARS FLIGHT | Control Center</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body, html { margin: 0; padding: 0; overflow: hidden; background: #000; height: 100%; font-family: 'Courier New', monospace; }
+        
+        /* Warp Speed Background */
+        #warp-canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        /* Cockpit Overlay */
+        .cockpit-container {
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 300px 1fr 300px;
+            grid-template-rows: 1fr 250px;
+            padding: 20px;
+            gap: 20px;
+            pointer-events: none;
+        }
+
+        .panel {
+            background: rgba(0, 20, 40, 0.7);
+            border: 2px solid #00f2ff;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+            border-radius: 10px;
+            padding: 15px;
+            color: #00f2ff;
+            pointer-events: auto;
+            backdrop-filter: blur(5px);
+        }
+
+        .terminal {
+            grid-column: 2;
+            grid-row: 2;
+            font-size: 0.9rem;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .stats-panel { grid-column: 1; grid-row: 1 / 3; }
+        .radar-panel { grid-column: 3; grid-row: 1 / 3; text-align: center; }
+
+        .radar {
+            width: 200px; height: 200px;
+            border: 2px solid #00f2ff;
+            border-radius: 50%;
+            margin: 20px auto;
+            position: relative;
+            overflow: hidden;
+        }
+        .radar::after {
+            content: '';
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: conic-gradient(from 0deg, rgba(0, 242, 255, 0.4), transparent);
+            animation: spin 3s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .glitch { animation: glitch 1s infinite; }
+        @keyframes glitch {
+            0% { opacity: 1; } 50% { opacity: 0.8; transform: skewX(2deg); } 100% { opacity: 1; }
+        }
+
+        .btn-action {
+            display: block; width: 100%; padding: 10px; margin: 10px 0;
+            background: transparent; border: 1px solid #00f2ff;
+            color: #00f2ff; cursor: pointer; transition: 0.3s;
+        }
+        .btn-action:hover { background: #00f2ff; color: #000; box-shadow: 0 0 15px #00f2ff; }
+    </style>
+</head>
+<body>
+    <canvas id="warp-canvas"></canvas>
+
+    <div class="cockpit-container">
+        <div class="panel stats-panel">
+            <h2 class="glitch"><i class="fas fa-microchip"></i> SYSTEM STATUS</h2>
+            <p>Engine: <span style="color: #22c55e;">OPTIMAL</span></p>
+            <p>Oxygen: 98%</p>
+            <p>Speed: 0.8c</p>
+            <hr>
+            <h3>MISSIONS</h3>
+            <button class="btn-action">Algorithm Alpha</button>
+            <button class="btn-action">Logic Gateway</button>
+            <button class="btn-action" style="background: #22c55e; color: #000;" onclick="location.href='mars-colony.html'">LAND ON MARS</button>
+        </div>
+
+        <div class="panel terminal" id="terminal-out">
+            <p>> Initializing MARS SPACE OS...</p>
+            <p>> Connection established with Earth-18...</p>
+            <p>> Loading curriculum modules...</p>
+        </div>
+
+        <div class="panel radar-panel">
+            <h3>PROXIMITY RADAR</h3>
+            <div class="radar"></div>
+            <p>Destination: MARS</p>
+            <p>ETA: 4 Months</p>
+            <button class="btn-action" style="margin-top: 50px;" onclick="location.href='index.html'">ABORT MISSION</button>
+        </div>
+    </div>
+
+    <script>
+        // Warp Speed Animation
+        const canvas = document.getElementById('warp-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        
+        function init() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            for(let i=0; i<500; i++) stars.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height, z: Math.random()*canvas.width});
+        }
+
+        function draw() {
+            ctx.fillStyle = "black";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "white";
+            stars.forEach(s => {
+                let k = 128 / s.z;
+                let px = (s.x - canvas.width/2) * k + canvas.width/2;
+                let py = (s.y - canvas.height/2) * k + canvas.height/2;
+                s.z -= 5;
+                if(s.z <= 0) s.z = canvas.width;
+                let size = (1 - s.z/canvas.width) * 3;
+                ctx.beginPath(); ctx.arc(px, py, size, 0, Math.PI*2); ctx.fill();
+            });
+            requestAnimationFrame(draw);
+        }
+        init(); draw();
+
+        // Terminal Typing Effect
+        const term = document.getElementById('terminal-out');
+        const messages = [
+            "> New Mission: Create a landing script using Python.",
+            "> Analyzing atmospheric data...",
+            "> Training AI models for Mars terrain...",
+            "> Mars Space students are the future!"
+        ];
+        let mIdx = 0;
+        setInterval(() => {
+            if(mIdx < messages.length) {
+                const p = document.createElement('p');
+                p.textContent = messages[mIdx++];
+                term.appendChild(p);
+                term.scrollTop = term.scrollHeight;
+            }
+        }, 3000);
+    </script>
+</body>
+</html>

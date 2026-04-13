@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yangilik Tafsilotlari | 18-Maktab</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --hero-height: 70vh;
+        }
+        /* Reading Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0; z-index: 2000;
+            width: 100%; height: 5px;
+            background: transparent;
+        }
+        .progress-bar {
+            height: 5px;
+            background: var(--accent-color);
+            width: 0%;
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+        .news-hero {
+            height: var(--hero-height);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 50px 10%;
+            background: #000;
+        }
+        .news-hero-img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://images.unsplash.com/photo-1577896851231-70ef14697593?w=1200') center/cover;
+            opacity: 0.6;
+            transform: scale(1.1);
+            transition: 10s linear;
+        }
+        .news-hero:hover .news-hero-img { transform: scale(1); }
+        .news-hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+        .news-hero-content h1 { font-size: 3.5rem; line-height: 1.1; margin-bottom: 20px; }
+        .news-meta { display: flex; gap: 20px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .news-main-content {
+            padding: 80px 10%;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 50px;
+            background: var(--bg-color);
+        }
+        .article-body { 
+            font-size: 1.25rem; 
+            line-height: 1.9; 
+            color: var(--text-color);
+            animation: fadeIn 1.5s ease;
+        }
+        .article-body p { margin-bottom: 30px; }
+        .article-body blockquote {
+            border-left: 5px solid var(--primary-color);
+            padding: 20px 40px;
+            margin: 40px 0;
+            font-style: italic;
+            background: rgba(var(--primary-color-rgb), 0.05);
+            font-size: 1.5rem;
+        }
+
+        .sidebar-box {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            position: sticky;
+            top: 100px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 50px 0;
+        }
+        .gallery-item {
+            height: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: 0.5s;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+
+        .recommended-news {
+            margin-top: 30px;
+        }
+        .rec-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+        .rec-item:hover { color: var(--primary-color); }
+        .rec-img { width: 80px; height: 80px; border-radius: 10px; background-size: cover; flex-shrink: 0; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        @media (max-width: 992px) {
+            .news-main-content { grid-template-columns: 1fr; }
+            .news-hero-content h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body class="light-theme">
+    <div class="progress-container">
+        <div class="progress-bar" id="myBar"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="logo">18-<span>YANGILIK</span></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Asosiyga qaytish</a></li>
+            <li><a href="index.html#news">Barcha yangiliklar</a></li>
+        </ul>
+    </nav>
+
+    <header class="news-hero">
+        <div class="news-hero-img"></div>
+        <div class="news-hero-content">
+            <div class="news-meta">
+                <span><i class="far fa-calendar"></i> 12-May, 2024</span>
+                <span><i class="far fa-user"></i> Ma'muriyat</span>
+            </div>
+            <h1>Yil o'qituvchisi tanlovida ulkan g'alaba!</h1>
+        </div>
+    </header>
+
+    <main class="news-main-content">
+        <article class="article-body" data-reveal>
+            <p>Bugun maktabimiz hayotida unutilmas kun bo'ldi. O'tkazilgan "Yil o'qituvchisi - 2024" ko'rik-tanlovining viloyat bosqichida bizning ustozimiz faxrli birinchi o'rinni egalladi.</p>
+            
+            <blockquote>
+                "Bilim berish - bu shunchaki dars o'tish emas, balki kelajakni qurishdir. Bu g'alaba butun jamoamizning mehnatidir."
+            </blockquote>
+
+            <p>Tanlov davomida o'qituvchimiz o'zining innovatsion metodikasi va zamonaviy AKT texnologiyalaridan foydalanish mahoratini namoyish etdi. Ayniqsa, o'quvchilar bilan ishlashdagi kreativ yondashuvi hakamlar hay'ati tomonidan yuqori baholandi.</p>
+
+            <div class="image-gallery">
+                <div class="gallery-item" data-reveal><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600" alt="Dars jarayoni"></div>
+                <div class="gallery-item" data-reveal><img src="https://images.unsplash.com/photo-1544531585-9847b68c8c86?w=600" alt="Taqdirlash"></div>
+            </div>
+
+            <p>Endi bizning ustozimiz Respublika bosqichida viloyatimiz sharafini himoya qiladi. Biz barcha o'quvchilar va o'qituvchilar nomidan ularga omad tilaymiz!</p>
+        </article>
+
+        <aside class="sidebar">
+            <div class="sidebar-box" data-reveal>
+                <h3><i class="fas fa-share-alt"></i> Ulashing</h3>
+                <div class="socials" style="justify-content: flex-start; margin-top: 20px;">
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+                <hr style="margin: 25px 0; opacity: 0.1;">
+                <h3><i class="fas fa-fire"></i> Tavsiya etamiz</h3>
+                <div class="recommended-news">
+                    <a href="#" class="rec-item">
+                        <div class="rec-img" style="background-image: url('https://images.unsplash.com/photo-1509062522246-3755977927d7?w=200')"></div>
+                        <div>
+                            <h4 style="font-size: 0.9rem;">Yangi zamonaviy kutubxona ochilishi</h4>
+                            <small>10-May, 2024</small>
+                        </div>
+                    </a>
+                    <a href="#" class="rec-item">
+                        <div class="rec-img" style="background-image: url('https://images.unsplash.com/photo-1523050853064-dbad350e707a?w=200')"></div>
+                        <div>
+                            <h4 style="font-size: 0.9rem;">Zakovat intellektual o'yini natijalari</h4>
+                            <small>05-May, 2024</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("myBar").style.width = scrolled + "%";
+        };
+    </script>
+</body>
+</html>
